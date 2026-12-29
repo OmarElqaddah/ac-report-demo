@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقرير فحص المكيفات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#04140d,#eefaf4);--soft:light-dark(#eef3f0,#0e261b);--line:light-dark(#8aa096,#4d6b5d);--g:light-dark(#007a4d,#35d195);--gt:light-dark(#fff,#04140d);--p:light-dark(#ffd6e0,#4a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,38px);line-height:1.25;font-weight:800}h2{font-size:22px;font-weight:800}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+header{background:var(--p);padding:20px 16px}header>div,main{max-width:1180px;margin:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div><h1>تقرير فحص المكيفات</h1><p>الفني يسجل القراءات من جواله، والتقرير يتحدث فورًا. نموذج تجريبي ببيانات افتراضية.</p></div></header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+section{padding:24px 16px}form{display:grid;gap:14px}label{font-weight:600;display:grid;gap:4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+input,select,textarea{width:100%;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+input[type=number]{font-size:20px;font-weight:600}
+.go{min-height:54px;border:0;border-radius:8px;background:var(--g);color:var(--gt);font-weight:800;font-size:18px;cursor:pointer}
+#msg{min-height:26px;font-weight:600}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main><section><h2>شاشة الفني</h2>
+<form id="f" novalidate>
+<label for="dev">الجهاز<select id="dev"></select></label>
+<div class="two"><label for="sup">حرارة الهواء الخارج °م<input id="sup" type="number" inputmode="decimal" step="0.1" min="-10" max="60"></label>
+<label for="ret">حرارة الهواء الراجع °م<input id="ret" type="number" inputmode="decimal" step="0.1" min="-10" max="60"></label>
+<label for="amp">التيار (أمبير)<input id="amp" type="number" inputmode="decimal" step="0.1" min="0" max="100"></label>
+<label for="psi">ضغط السحب (PSI)<input id="psi" type="number" inputmode="numeric" min="0" max="600"></label></div>
+<label for="fil">حالة الفلتر<select id="fil"><option>نظيف</option><option>يحتاج تنظيف</option><option>تالف</option></select></label>
+<label for="pic">صورة (اختياري)<input id="pic" type="file" accept="image/*"></label>
+<label for="note">ملاحظة (اختياري)<input id="note" maxlength="120"></label>
+<button class="go">احفظ وحدّث التقرير</button><p id="msg" role="status"></p></form></section>
+<style>
+#code{white-space:nowrap}#rep{background:var(--soft);min-height:100%}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.score{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;margin:18px 0}
+.score b{font-size:60px;line-height:1;font-weight:800}.score strong{font-size:20px}
+.bar{grid-column:1/-1;height:14px;border-radius:7px;background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 20px}dt{font-size:14px}dd{margin:0;font-size:19px;font-weight:800}
+#why{margin:0 0 20px;padding-inline-start:20px}
+ol{list-style:none;margin:8px 0 22px;padding:0}ol li{padding:9px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:12px}
+#ph{display:block;max-width:100%;max-height:220px;border-radius:8px;margin-bottom:20px}#ph[hidden]{display:none}
+.tag{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.lab{flex:none;width:220px;height:220px;border-radius:50%;background:#fff;color:#04140d;border:7px solid #007a4d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.3;font-size:13px}
+.lab svg{width:112px;height:112px;display:block}.lab b{font-size:19px;direction:ltr}
+.tag p{flex:1 1 200px}
+@media(max-width:480px){dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="rep" aria-live="polite"><div class="top"><div><h2 id="name"></h2><p id="place"></p></div><b id="code" dir="ltr"></b></div>
+<div class="score"><b id="sc"></b><div><strong id="st"></strong><p>مؤشر صحة الجهاز من 100</p></div><div class="bar"><i id="br"></i></div></div>
+<dl id="kv"></dl><ul id="why"></ul><img id="ph" alt="صورة الفحص" hidden>
+<h3>سجل الصيانة</h3><ol id="log"></ol>
+<h3>ملصق الجهاز</h3><div class="tag"><div class="lab"><div id="qr"></div><b id="lc"></b><span>امسح لعرض التقرير</span></div>
+<p>لكل جهاز رقم ورمز خاص. في هذا النموذج الرمز يحمل رقم الجهاز فقط، وفي النسخة النهائية يفتح صفحة تقريره.</p></div></section></main>
+<script src="qrcode.js"></script>
+<script>{
+const $=i=>document.getElementById(i),day=864e5,ago=n=>Date.now()-n*day;
+let S={cur:'AC-000127',d:{
+'AC-000127':{name:'مكيف سبليت، صالة الاستقبال',place:'الدور الأرضي',rated:9.5,log:[{t:ago(12),sup:14,ret:25,amp:8.9,psi:118,fil:'نظيف',note:''},{t:ago(104),sup:17,ret:24,amp:9.8,psi:104,fil:'يحتاج تنظيف',note:'تم تنظيف الفلتر'}]},
+'AC-000128':{name:'مكيف سبليت، غرفة الاجتماعات',place:'الدور الأول',rated:7.2,log:[{t:ago(3),sup:18,ret:24,amp:7.9,psi:96,fil:'يحتاج تنظيف',note:''}]},
+'AC-000129':{name:'مكيف مركزي، المستودع',place:'المبنى الخلفي',rated:22,log:[{t:ago(1),sup:22,ret:25,amp:26,psi:82,fil:'تالف',note:'صوت غير طبيعي'}]}}};
+const dt=t=>new Date(t).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+const f1=n=>String(Math.round(n*10)/10);
+function judge(r,rated){let s=100,w=[];const d=r.ret-r.sup,a=r.amp/rated;
+ if(d<5){s-=40;w.push('التبريد ضعيف: فرق الحرارة '+f1(d)+' درجة')}else if(d<8){s-=20;w.push('التبريد أقل من المعتاد: فرق الحرارة '+f1(d)+' درجة')}
+ if(a>1.15){s-=25;w.push('التيار أعلى من المقنن بأكثر من 15%')}else if(a>1){s-=10;w.push('التيار أعلى من المقنن قليلًا')}
+ if(r.fil==='تالف'){s-=20;w.push('الفلتر تالف ويحتاج استبدال')}else if(r.fil!=='نظيف'){s-=10;w.push('الفلتر يحتاج تنظيف')}
+ return{s,w,d,st:s>=80?'حالة جيدة':s>=60?'يحتاج متابعة':'يحتاج صيانة عاجلة',next:s>=80?90:s>=60?30:3}}
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+function draw(){const c=S.cur,v=S.d[c],r=v.log[0],j=judge(r,v.rated);
+ $('dev').value=c;$('name').textContent=v.name;$('place').textContent=v.place;$('code').textContent=$('lc').textContent=c;
+ $('sc').textContent=j.s;$('st').textContent=j.st;$('br').style.width=j.s+'%';
+ $('kv').replaceChildren(...[['آخر فحص',dt(r.t)],['الزيارة القادمة',dt(r.t+j.next*day)],['فرق الحرارة',f1(j.d)+' °م'],['التيار',r.amp+' من '+v.rated+' أمبير'],['ضغط السحب',r.psi+' PSI'],['الفلتر',r.fil]].map(([a,b])=>{const e=document.createElement('div');e.append(el('dt',a),el('dd',b));return e}));
+ $('why').replaceChildren(...(j.w.length?j.w:['كل القراءات ضمن الحدود المضبوطة في النموذج']).concat(r.note?['ملاحظة الفني: '+r.note]:[]).map(x=>el('li',x)));
+ $('ph').hidden=!r.pic;if(r.pic)$('ph').src=r.pic;
+ $('log').replaceChildren(...v.log.map(x=>{const k=judge(x,v.rated),e=document.createElement('li');e.append(el('span',dt(x.t)),el('span',x.note||k.st),el('b',k.s));return e}));
+ if(typeof qrcode==='function'){const q=qrcode(0,'M');q.addData(c);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}else $('qr').textContent='تعذر تحميل الرمز'}
+$('dev').replaceChildren(...Object.keys(S.d).map(k=>{const o=el('option',k+' · '+S.d[k].name);o.value=k;return o}));
+$('dev').onchange=e=>{S.cur=e.target.value;$('msg').textContent='';draw()};
+$('f').onsubmit=async e=>{e.preventDefault();const n={};
+ for(const[i,l]of[['sup','حرارة الهواء الخارج'],['ret','حرارة الهواء الراجع'],['amp','التيار'],['psi','ضغط السحب']]){const x=$(i);if(x.value===''||!x.checkValidity()){$('msg').textContent='راجع خانة: '+l;x.focus();return}n[i]=+x.value}
+ const p=$('pic').files[0];if(p)n.pic=await new Promise(r=>{const q=new FileReader();q.onload=()=>r(q.result);q.onerror=()=>r('');q.readAsDataURL(p)});
+ S.d[S.cur].log.unshift({t:Date.now(),fil:$('fil').value,note:$('note').value.trim(),...n});
+ $('f').reset();draw();$('msg').textContent='تم الحفظ وتحديث التقرير';
+ if(innerWidth<=820)$('rep').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+draw();
+}</script></body></html>
